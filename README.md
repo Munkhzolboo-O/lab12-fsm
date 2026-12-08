@@ -49,3 +49,44 @@ refill(n <= 0) үед false буцааж, төлөв болон үлдэгдли
 - I2: (state == SOLD_OUT) == (gumballs == 0)
 - I3: hasCoin == (state == READY)
 
+
+## 3. Хэсэг B — Шилжилтийн тест
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| 1 | Эхлэл | constructor | n > 0 | IDLE | initial_idle |
+| 2 | Эхлэл | constructor | n == 0 | SOLD_OUT | initial_soldOut |
+| 3 | IDLE | insertCoin | - | READY | idle_insertCoin_ready |
+| 4 | IDLE | ejectCoin | - | IDLE | idle_ejectCoin_idle |
+| 5 | IDLE | turnCrank | - | IDLE | idle_turnCrank_idle |
+| 6 | IDLE | refill | n > 0 | IDLE | idle_refill_idle |
+| 7 | READY | insertCoin | - | READY | ready_insertCoin_ready |
+| 8 | READY | ejectCoin | - | IDLE | ready_ejectCoin_idle |
+| 9 | READY | turnCrank | gumballs > 1 | IDLE | ready_turnCrank_idle |
+| 10 | READY | turnCrank | gumballs == 1 | SOLD_OUT | ready_turnCrank_soldOut |
+| 11 | READY | refill | n > 0 | READY | ready_refill_ready |
+| 12 | SOLD_OUT | insertCoin | - | SOLD_OUT | soldOut_insertCoin_soldOut |
+| 13 | SOLD_OUT | ejectCoin | - | SOLD_OUT | soldOut_ejectCoin_soldOut |
+| 14 | SOLD_OUT | turnCrank | - | SOLD_OUT | soldOut_turnCrank_soldOut |
+| 15 | SOLD_OUT | refill | n > 0 | IDLE | soldOut_refill_idle |
+
+### Тестийн үр дүн
+
+| Үзүүлэлт | Үр дүн |
+|---|---:|
+| Үндсэн шилжилт | 13/13 |
+| Эхлэлийн шилжилт | 2/2 |
+| Tests run | 15 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Exit code | 0 |
+
+BUILD SUCCESS
+
+Нотолгоо: results/mvn-test-B.txt
+
+Бүх 13 үндсэн шилжилт болон 2 эхлэлийн шилжилтийг тусдаа тестээр шалгасан.
+Тестүүд нь очих төлөв, буцаах утга, бохины үлдэгдэл болон гаргасан бохины тоо зөв байгааг баталсан.
+Гэвч hasCoin талбарыг шалгаагүй тул бүх инвариант хангагдсан эсэхийг баталж чадахгүй.
+
