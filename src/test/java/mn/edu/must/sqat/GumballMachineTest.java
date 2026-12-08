@@ -120,4 +120,15 @@ class GumballMachineTest {
         assertTrue(m.refill(2));
         check(m, IDLE, 2, 0);
     }
+
+    @Test
+    void regression_lastGumballClearsCoin() {
+        GumballMachine m = new GumballMachine(1);
+
+        assertTrue(m.insertCoin());
+        assertTrue(m.turnCrank());
+
+        check(m, SOLD_OUT, 0, 1);
+        assertFalse(m.hasCoin(), "SOLD_OUT must not hold a coin");
+    }
 }
